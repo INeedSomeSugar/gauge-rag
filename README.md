@@ -4,6 +4,8 @@
 
 Knowledge RAG Lab 以 FastAPI 多个历史版本的中文官方文档为知识库。回答会附上文档、版本和逐字原文引用；用户没有说明版本时系统先追问，证据不足时直接拒答。检索、重排、上下文装配和引用核验都用显式 Python 实现，每一步都能单独诊断和评测。
 
+图文检索实验用 CLIP 召回候选，并用 BLIP 比较全量重排和按需重排。[Flickr8k 双向检索评测报告](evaluation/multimodal/runs/flickr8k-20261119/RESULTS.md) · [逐查询记录与复核方法](evaluation/multimodal/runs/flickr8k-20261119/README.md)
+
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB)
 ![FastAPI](https://img.shields.io/badge/FastAPI-service-009688)
 ![Retrieval](https://img.shields.io/badge/retrieval-BM25%20%2B%20E5%20%2B%20RRF-informational)
@@ -19,6 +21,7 @@ Knowledge RAG Lab 以 FastAPI 多个历史版本的中文官方文档为知识�
 - [主要特性](#主要特性)
 - [系统架构](#系统架构)
 - [实验结果](#实验结果)
+- [Flickr8k 图文检索](#flickr8k-图文检索)
 - [快速开始](#快速开始)
 - [配置](#配置)
 - [API](#api)
@@ -144,6 +147,17 @@ Judge 的可靠性单独做了校准：和 11 份人工评分相比，正确性�
 | 端到端答案质量 | 真实 DeepSeek API 生成 + LLM 评审 | Judge 用 11 份人工评分校准 |
 | 零密钥演示、冒烟评测 | Hashing 向量 + 抽取式回答，不调用模型 | 无，只用于工程验证 |
 | Docker 交付 | 本地构建并实测 12 次请求，验证重启后索引保留 | 无；没有云端部署 |
+
+## Flickr8k 图文检索
+
+验证集和测试集各有 1,000 张图片和 5,000 条英文描述。验证集分别确定两个方向的阈值。测试时，当 CLIP 前两名候选的余弦相似度差低于对应阈值，才调用 BLIP 重排前 10 个候选。同预算随机门控在每个方向重排相同数量的查询。
+
+| 独立测试集 | CLIP R@1 | 同预算随机 R@1 | 按需 BLIP R@1 | 全量 BLIP R@1 | 按需重排查询数 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 文搜图 | 53.64% | 65.42% | **71.98%** | 77.46% | 2,515 / 5,000 |
+| 图搜文 | 70.80% | 79.00% | **83.90%** | 89.20% | 508 / 1,000 |
+
+相同重排预算下，余弦分差门控比随机门控分别多命中 328 条描述和 49 张图片。全量重排达到表中最高 R@1，按需重排分别节省 49.70% 和 49.20% 的调用。[含配对区间与在线耗时的完整报告](evaluation/multimodal/runs/flickr8k-20261119/RESULTS.md) · [冻结协议](evaluation/multimodal/PROTOCOL.md) · [实现与复现](docs/multimodal/README.md)
 
 ## 快速开始
 

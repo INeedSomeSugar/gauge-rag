@@ -1,0 +1,157 @@
+{
+  "protocol": "validation smoke",
+  "dataset_fingerprint": "31945a51510b2c3062eec0e0574b6a92d968b064faf595d1c258a75d17e4f65d",
+  "image_count": 16,
+  "clip": {
+    "repository": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "weights_sha256": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f",
+    "tokenizer_files": {
+      "config.json": "a2a88b96561196777ca173b15309ea859f4d2ce0",
+      "merges.txt": "bbfec752c9a675946c6dce106def6f35c882dcc2",
+      "special_tokens_map.json": "9bfb42aa97dcd61e89f279ccaee988bccb4fabae",
+      "tokenizer.json": "564c0ebd5ce29c4ee4864004aee693deadd3128c",
+      "tokenizer_config.json": "4fdaf6842dd5a725b940c92b6b692490ce59d548",
+      "vocab.json": "182766ce89b439768edadda342519f33802f5364"
+    },
+    "tokenizer_class": "CLIPTokenizerFast",
+    "image_processor_class": "CLIPImageProcessor",
+    "transformers": "4.57.1",
+    "numpy": "2.2.6",
+    "pillow": "13.0.0",
+    "preprocessing": {
+      "crop_size": 224,
+      "do_center_crop": true,
+      "do_normalize": true,
+      "do_resize": true,
+      "feature_extractor_type": "CLIPFeatureExtractor",
+      "image_mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "image_std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ],
+      "resample": 3,
+      "size": 224
+    },
+    "unused_checkpoint_keys": [],
+    "device": "cuda",
+    "precision": "float16",
+    "threads": 4,
+    "seed": 1911,
+    "torch": "2.13.0+rocm10.0.0",
+    "hip": "7.15.26333",
+    "cuda": null,
+    "accelerator": "AMD Radeon RX 9070 XT",
+    "dimension": 512,
+    "max_tokens": 77,
+    "similarity": "dot product of independently L2-normalized float32 projections"
+  },
+  "clip_load_ms": 6767.807199999879,
+  "clip_build": {
+    "image": {
+      "key": "2a05f14257c5d20dd725385821417ae7b164bf5566d6aef19d5289e407011474",
+      "requested": 16,
+      "unique": 16,
+      "encoded": 16,
+      "cache_hit": false,
+      "elapsed_ms": 30978.613199999927
+    },
+    "text": {
+      "key": "f1eaee63621d2290fb4630b7ae63ff3eb605aeb65d63217a5d4bad610cb3a4f9",
+      "requested": 80,
+      "unique": 80,
+      "encoded": 80,
+      "cache_hit": false,
+      "elapsed_ms": 285.74980000030337
+    }
+  },
+  "t2i_top1_hits": 76,
+  "i2t_top1_hits": 16,
+  "blip": {
+    "repository": "Salesforce/blip-itm-base-coco",
+    "revision": "bed8ad38cb2d04a5a4bdf2d071b3c3c0a4aa724c",
+    "weights_sha256": "017fb3e7f4e125f13a8a4717f1402dbe0d0bb877474b4a203db13a4447b0227f",
+    "tokenizer_files": {
+      "config.json": "9dad1887e126bc6b33734c97dfbbe491db72d57b",
+      "special_tokens_map.json": "a8b3208c2884c4efb86e49300fdd3dc877220cdf",
+      "tokenizer.json": "688882a79f44442ddc1f60d70334a7ff5df0fb47",
+      "tokenizer_config.json": "8360f5587c7786385d33e3c508c6e7a8c55b5369",
+      "vocab.txt": "fb140275c155a9c7c5a3b3e0e77a9e839594a938"
+    },
+    "tokenizer_class": "BertTokenizerFast",
+    "image_processor_class": "BlipImageProcessor",
+    "transformers": "4.57.1",
+    "numpy": "2.2.6",
+    "pillow": "13.0.0",
+    "preprocessing": {
+      "do_normalize": true,
+      "do_pad": true,
+      "do_rescale": true,
+      "do_resize": true,
+      "image_mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "image_processor_type": "BlipImageProcessor",
+      "image_std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ],
+      "processor_class": "BlipProcessor",
+      "resample": 3,
+      "rescale_factor": 0.00392156862745098,
+      "size": {
+        "height": 384,
+        "width": 384
+      },
+      "size_divisor": 32
+    },
+    "unused_checkpoint_keys": [],
+    "device": "cuda",
+    "precision": "float16",
+    "threads": 4,
+    "seed": 1911,
+    "torch": "2.13.0+rocm10.0.0",
+    "hip": "7.15.26333",
+    "cuda": null,
+    "accelerator": "AMD Radeon RX 9070 XT",
+    "max_tokens": 35,
+    "score": "match logit minus non-match logit",
+    "model_load_ms": 1098.9172999998118,
+    "feature_shape": [
+      8,
+      577,
+      768
+    ],
+    "vision_and_preprocess_ms": 216.02699999948527,
+    "cross_attention_batch_ms": 36.18039999946632,
+    "matching_log_odds": [
+      2.6357421875,
+      1.18896484375,
+      2.4091796875,
+      3.5576171875,
+      3.142578125,
+      4.427734375,
+      4.78125,
+      5.734375
+    ],
+    "rotated_caption_log_odds": [
+      -9.67578125,
+      -10.8359375,
+      -9.8125,
+      -10.7734375,
+      -11.12890625,
+      -10.83203125,
+      -10.90625,
+      -10.6171875
+    ],
+    "reference_forward_max_abs_error_cpu": null
+  }
+}

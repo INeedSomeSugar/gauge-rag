@@ -15,10 +15,11 @@
 from __future__ import annotations
 
 import math
-from collections import Counter, defaultdict
+from collections import Counter
 
 from app.domain import Chunk, SearchHit
 from app.embeddings import EmbeddingModel
+from app.rank_fusion import reciprocal_rank_scores
 from app.tokenization import tokenize
 from app.vector_cache import validate_vectors
 
@@ -196,14 +197,15 @@ class HybridRetriever:
         candidate_k = max(top_k, 50)
         dense_hits = self.dense.search(query, candidate_k, filters=filters)
         sparse_hits = self.sparse.search(query, candidate_k, filters=filters)
-        scores: defaultdict[str, float] = defaultdict(float)
-        hits: dict[str, SearchHit] = {}
-
-        for hit in dense_hits:
-            scores[hit.chunk.id] += self.dense_weight / (self.rrf_k + (hit.dense_rank or 0))
-            hits[hit.chunk.id] = hit
+        scores = reciprocal_rank_scores(
+            (
+                (((hit.chunk.id, hit.dense_rank or 0) for hit in dense_hits), self.dense_weight),
+                (((hit.chunk.id, hit.sparse_rank or 0) for hit in sparse_hits), self.sparse_weight),
+            ),
+            k=self.rrf_k,
+        )
+        hits = {hit.chunk.id: hit for hit in dense_hits}
         for hit in sparse_hits:
-            scores[hit.chunk.id] += self.sparse_weight / (self.rrf_k + (hit.sparse_rank or 0))
             # 同一分块可能已被稠密路收录，此处只补排名字段，不覆盖已有的 dense_rank。
             if hit.chunk.id in hits:
                 hits[hit.chunk.id].sparse_rank = hit.sparse_rank

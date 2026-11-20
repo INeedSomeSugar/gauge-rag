@@ -1,0 +1,13 @@
+validation: CLIP galleries and exhaustive rankings complete
+BLIP matching pairs: 51294 unique / 60000 requests
+BLIP batches: 100, elapsed 2.9s
+BLIP batches: 200, elapsed 5.8s
+BLIP batches: 300, elapsed 8.7s
+BLIP batches: 400, elapsed 11.6s
+BLIP batches: 500, elapsed 14.5s
+BLIP batches: 600, elapsed 17.5s
+BLIP batches: 700, elapsed 20.4s
+BLIP batches: 800, elapsed 23.3s
+BLIP batches: 900, elapsed 26.2s
+BLIP batches: 1000, elapsed 29.1s
+Saved evaluation\multimodal\runs\flickr8k-20261119\validation\quality.json

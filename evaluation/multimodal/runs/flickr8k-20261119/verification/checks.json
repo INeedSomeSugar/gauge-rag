@@ -1,0 +1,59 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "dataset": {
+    "validation": {
+      "images": 1000,
+      "caption_ids": 5000,
+      "fingerprint": "7c3914f3bc63b57a1984376c6a47641c2cf4b937ed1cb16bb534040152ead185",
+      "mirror_rows": 1000,
+      "duplicate_rows_collapsed": 0,
+      "names_recovered_from_caption_signatures": 0
+    },
+    "test": {
+      "images": 1000,
+      "caption_ids": 5000,
+      "fingerprint": "391ed3c1811c3967cd996ee1619ce3c8d4112c5409ed4296f7104cd2b2a3aac8",
+      "mirror_rows": 1000,
+      "duplicate_rows_collapsed": 0,
+      "names_recovered_from_caption_signatures": 0
+    }
+  },
+  "shared_image_ids": 0,
+  "shared_image_sha256_digests": 0,
+  "selection_sha256": "26ad6a26e66225b551e70ac69fc8922da83c06ba1229618352d3e8dc923d7438",
+  "test_rows": {
+    "t2i": 5000,
+    "i2t": 1000,
+    "metadata_t2i": 4000
+  },
+  "historical_files_sha256_verified": 218,
+  "historical_files_changed": [],
+  "pytest": {
+    "passed": 274,
+    "skipped": 1,
+    "failures": 0,
+    "real_e5": "passed",
+    "real_text_bge": "skipped, locked model weights absent"
+  },
+  "cli": {
+    "t2i": {
+      "method": "minmax",
+      "hits": 5,
+      "image_cache": false,
+      "caption_cache": false
+    },
+    "i2t": {
+      "method": "clip",
+      "hits": 5,
+      "image_cache": true,
+      "caption_cache": true
+    }
+  },
+  "paid_api_calls": 0,
+  "locked_public_asset_bytes": {
+    "clip": 608863580,
+    "blip": 896088187,
+    "flickr8k": 276970390
+  }
+}

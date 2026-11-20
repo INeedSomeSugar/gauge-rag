@@ -1,8 +1,8 @@
 # Knowledge RAG Lab 文档索引
 
-本目录存放设计说明、实验协议与操作手册。**正式结果不在这里**：汇总报告与逐题证据在 [`evaluation/reports/`](../evaluation/reports/)，原始运行在 [`work/`](../work/)。
+本目录存放设计说明、实验协议与操作手册。文字检索结果收录在 [evaluation/reports](../evaluation/reports/)，图文检索结果收录在 [Flickr8k 双向检索评测报告](../evaluation/multimodal/runs/flickr8k-20261119/RESULTS.md)。
 
-更新：2026-11-10。
+更新于 2026-11-20。
 
 ## 建议阅读顺序
 
@@ -29,6 +29,7 @@
 | [STREAMING_RERANKING_V012.md](STREAMING_RERANKING_V012.md) | SSE、草稿／终稿、追问与 BGE 重排 | 理解交互与重排实现 |
 | [CORPUS_LARGE_V013.md](CORPUS_LARGE_V013.md) | 102 份文档、2,212 分块的扩容对照 | 核对语料规模与版本分布 |
 | [BUDGET_RERANKING_20261106.md](BUDGET_RERANKING_20261106.md) | 按需重排门控、真实计时与失败分析 | 当前主实验 |
+| [Flickr8k 图文检索](multimodal/README.md) | CLIP 双向召回、BLIP 重排、冻结阈值和同预算随机对照 | 运行图文 CLI 或复核独立测试集结果 |
 | [MCP.md](MCP.md) | 标准 MCP Server 的工具、资源与接入方式 | 接入 Claude Desktop／Cursor |
 | [CONTAINER_VALIDATION.md](CONTAINER_VALIDATION.md) | 本地 Docker 交付实测 | 核对容器运行链路 |
 | [SHOWCASE.md](SHOWCASE.md) | 三分钟演示脚本与面试讲法 | 面试前演练 |

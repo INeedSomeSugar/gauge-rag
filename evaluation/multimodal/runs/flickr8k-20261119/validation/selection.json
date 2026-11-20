@@ -1,0 +1,146 @@
+{
+  "selection_split": "validation",
+  "created_utc": "2026-11-19T14:36:36.167019+00:00",
+  "binding": {
+    "protocol_sha256": "1e7a5720d4c2e3d9ddc6c0b905f630d1010554084384e755d195b4e9f71d344d",
+    "files": {
+      "app/multimodal/__init__.py": "9ced32351a419e2dc26b890c8e1ef8a1c143dfb3584ef4dbb96ee4491a60d7c7",
+      "app/multimodal/assets.py": "3b7f8e52087bef69b66ed4135023867a10ae637172477a6f7a954f09eaa2222b",
+      "app/multimodal/data.py": "903cf1a97365e2a33afd44f90d1065016bbfdc193e75f9d06b0891b3b44e1b05",
+      "app/multimodal/index.py": "ac68dc847789fd17e19e0d25220154e9724a29f5ecb0cd3c559c3a2354155472",
+      "app/multimodal/metrics.py": "df4deaf52ac1de29ac8c238116eec571cc6c936f000670d1a9e84d0cd2c002cf",
+      "app/multimodal/models.py": "805cadd45ce60555eca7bca0d33b5b3d7a990e801d0023197742bcf35eceb1e7",
+      "app/multimodal/retrieval.py": "068373f0bacf8db575b417fcbdc602f9b2bbcb5fc2048895e82361389375dcf6",
+      "evaluation/multimodal/assets.json": "d42a880f49f327488076dd949a19c71655d061969385a36d420eddaa8f7d2ded",
+      "app/rank_fusion.py": "17def4ee7336f60c38529609d4c1d3db1c88cabcc738ea481177cb03c92dfc46",
+      "app/retrieval.py": "2f430973dda6fdd9b3f57d674de29aa36223198fed885407f8bab02417a7b079",
+      "app/tokenization.py": "3c09c7a4ef7acd9b106eea2019038ad00355c337e266819c02f681f7b5f6cd41",
+      "scripts/multimodal/prepare.py": "40317ccf52369d8ef9253cfa6d975cdeb7c9aeb57cdafa53267c53613116c919",
+      "scripts/multimodal/protocol.py": "421baa61d6b68f9ff822509c401dd3a27034760da645377fe05db09d01cd1471",
+      "scripts/multimodal/evaluate.py": "02adc30eaa54df1f865e06761074188de57d434312967d8c9612af301ff726d7",
+      "scripts/multimodal/search.py": "44ee1320aa4eb45ed7739e21b90f829a6cce8a4e63cb4201a613d2cf64e2448e"
+    }
+  },
+  "validation_fingerprint": "7c3914f3bc63b57a1984376c6a47641c2cf4b937ed1cb16bb534040152ead185",
+  "validation_quality_sha256": "be26df22f45e440bd60977d7b1e510a945cb7e957a5b4293a735a7a0a09ea180",
+  "with_blip": true,
+  "clip": {
+    "repository": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "weights_sha256": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f",
+    "tokenizer_files": {
+      "config.json": "a2a88b96561196777ca173b15309ea859f4d2ce0",
+      "merges.txt": "bbfec752c9a675946c6dce106def6f35c882dcc2",
+      "special_tokens_map.json": "9bfb42aa97dcd61e89f279ccaee988bccb4fabae",
+      "tokenizer.json": "564c0ebd5ce29c4ee4864004aee693deadd3128c",
+      "tokenizer_config.json": "4fdaf6842dd5a725b940c92b6b692490ce59d548",
+      "vocab.json": "182766ce89b439768edadda342519f33802f5364"
+    },
+    "tokenizer_class": "CLIPTokenizerFast",
+    "image_processor_class": "CLIPImageProcessor",
+    "transformers": "4.57.1",
+    "numpy": "2.2.6",
+    "pillow": "13.0.0",
+    "preprocessing": {
+      "crop_size": 224,
+      "do_center_crop": true,
+      "do_normalize": true,
+      "do_resize": true,
+      "feature_extractor_type": "CLIPFeatureExtractor",
+      "image_mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "image_std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ],
+      "resample": 3,
+      "size": 224
+    },
+    "unused_checkpoint_keys": [],
+    "device": "cuda",
+    "precision": "float16",
+    "threads": 4,
+    "seed": 1911,
+    "torch": "2.13.0+rocm10.0.0",
+    "hip": "7.15.26333",
+    "cuda": null,
+    "accelerator": "AMD Radeon RX 9070 XT",
+    "dimension": 512,
+    "max_tokens": 77,
+    "similarity": "dot product of independently L2-normalized float32 projections"
+  },
+  "blip": {
+    "repository": "Salesforce/blip-itm-base-coco",
+    "revision": "bed8ad38cb2d04a5a4bdf2d071b3c3c0a4aa724c",
+    "weights_sha256": "017fb3e7f4e125f13a8a4717f1402dbe0d0bb877474b4a203db13a4447b0227f",
+    "tokenizer_files": {
+      "config.json": "9dad1887e126bc6b33734c97dfbbe491db72d57b",
+      "special_tokens_map.json": "a8b3208c2884c4efb86e49300fdd3dc877220cdf",
+      "tokenizer.json": "688882a79f44442ddc1f60d70334a7ff5df0fb47",
+      "tokenizer_config.json": "8360f5587c7786385d33e3c508c6e7a8c55b5369",
+      "vocab.txt": "fb140275c155a9c7c5a3b3e0e77a9e839594a938"
+    },
+    "tokenizer_class": "BertTokenizerFast",
+    "image_processor_class": "BlipImageProcessor",
+    "transformers": "4.57.1",
+    "numpy": "2.2.6",
+    "pillow": "13.0.0",
+    "preprocessing": {
+      "do_normalize": true,
+      "do_pad": true,
+      "do_rescale": true,
+      "do_resize": true,
+      "image_mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "image_processor_type": "BlipImageProcessor",
+      "image_std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ],
+      "processor_class": "BlipProcessor",
+      "resample": 3,
+      "rescale_factor": 0.00392156862745098,
+      "size": {
+        "height": 384,
+        "width": 384
+      },
+      "size_divisor": 32
+    },
+    "unused_checkpoint_keys": [],
+    "device": "cuda",
+    "precision": "float16",
+    "threads": 4,
+    "seed": 1911,
+    "torch": "2.13.0+rocm10.0.0",
+    "hip": "7.15.26333",
+    "cuda": null,
+    "accelerator": "AMD Radeon RX 9070 XT",
+    "max_tokens": 35,
+    "score": "match logit minus non-match logit"
+  },
+  "minmax_bm25_weight": 0.25,
+  "gate": {
+    "t2i": {
+      "fraction": 0.5,
+      "threshold": 0.012893348932266235,
+      "r1_hits": 3608,
+      "calls": 2500,
+      "queries": 5000
+    },
+    "i2t": {
+      "fraction": 0.5,
+      "threshold": 0.007303416728973389,
+      "r1_hits": 840,
+      "calls": 500,
+      "queries": 1000
+    }
+  }
+}

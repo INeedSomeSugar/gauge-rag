@@ -1,6 +1,14 @@
 # Preserve exact published evidence bytes; source keeps the existing Git behavior.
 evaluation/reports/** -text
 evaluation/review/** -text
+evaluation/multimodal/** -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
 evaluation/support_corpus/** -text
 evaluation/support_corpus_large/** -text
 evaluation/version_corpus/** -text
+
+# Keep the frozen multimodal source hashes usable across checkouts.
+app/multimodal/*.py text eol=lf
+app/rank_fusion.py text eol=lf
+app/retrieval.py text eol=lf
+app/tokenization.py text eol=lf
+scripts/multimodal/*.py text eol=lf

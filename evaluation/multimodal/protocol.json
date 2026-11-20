@@ -1,0 +1,16 @@
+{
+  "name": "flickr8k-clip-blip-20261119",
+  "seed": 1911,
+  "runtime": {"device": "gpu", "precision": "float16", "threads": 4},
+  "expected_split_images": 1000,
+  "expected_captions_per_image": 5,
+  "recall_k": [1, 5, 10],
+  "fusion_depth": 50,
+  "rrf_k": 60,
+  "minmax_bm25_weights": [0.25, 0.5, 0.75],
+  "rerank_k": 10,
+  "gate_budget_grid": [0.10, 0.20, 0.30, 0.40, 0.50],
+  "batches": {"clip": 24, "blip_vision": 8, "blip_pairs": 48},
+  "timing": {"queries_per_group": 96, "warmups_per_method": 3},
+  "uncertainty": {"bootstrap_replicates": 2000}
+}
