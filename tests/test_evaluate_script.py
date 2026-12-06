@@ -54,7 +54,7 @@ def test_build_comparison_report(tmp_path: Path) -> None:
     assert set(results) == {"bm25", "dense", "hybrid"}
     assert report["dataset"]["case_count"] == 1
     assert "指标汇总" in markdown
-    assert "当前数字不应写入简历" in markdown
+    assert "当前数字不应作为正式评测结论" in markdown
 
 
 def test_rejects_unknown_relevant_source(tmp_path: Path) -> None:

@@ -29,5 +29,3 @@
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m pytest tests/test_container_verification.py tests/test_delivery.py -q --basetemp=work/pytest-container-new --junitxml=work/container-tests-new.xml
 ```
-
-面试可表述：实现并实测非root、只读文件系统的本地RAG容器交付，以独立卷和回环端口验证业务状态、引用、重启与清理，保存实际镜像和依赖证据。当前未验证E5容器路径、真实生成延迟、生产容量或远端CI；本次增量没有改变开发题人工审核状态。

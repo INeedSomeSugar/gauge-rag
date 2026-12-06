@@ -2,7 +2,7 @@
 
 本实验判断是否能只用重排前的检索信号决定何时运行 BGE。三组对照固定同一 E5 + BM25 Hybrid、50 候选、Top-5 和 neighbors / 8,000 字符装配，区别仅为不重排、全部重排和门控后按需重排。
 
-结果入口：[真实运行分析](../evaluation/reports/budget-reranking-20261106-complete/analysis/REPORT.md) · [全部逐题对照](../evaluation/reports/budget-reranking-20261106-complete/analysis/CASES.md) · [两条简历表述](../evaluation/reports/budget-reranking-20261106-complete/analysis/RESUME.md)。原始数据、回放与真实计时独立保留。
+结果入口：[真实运行分析](../evaluation/reports/budget-reranking-20261106-complete/analysis/REPORT.md) · [全部逐题对照](../evaluation/reports/budget-reranking-20261106-complete/analysis/CASES.md)。原始数据、回放与真实计时独立保留。
 
 ## 固定方案与证据范围
 
@@ -77,7 +77,7 @@ service.reranker = BudgetAwareReranker(existing_bge, GatePolicy("overlap", 2))
   evaluation/reports/budget-reranking-REPRO/analysis $ragSharpModule
 ```
 
-`$ragFigurePython`、`$ragFigureNode` 和 `$ragSharpModule` 是本机已有的绘图运行时及 sharp 模块绝对路径。Codex 可用 `load_workspace_dependencies` 获取；精确的本轮本机命令另保存在结果目录的 `REPRODUCE.md`。
+`$ragFigurePython`、`$ragFigureNode` 和 `$ragSharpModule` 是本机已有的绘图运行时及 sharp 模块绝对路径。精确的本轮本机命令另保存在结果目录的 `REPRODUCE.md`。
 
 初始化、模型校验、冷建库和每组一次暖机单列；真实计时含门控和版本可用分块筛选，不含金标评分与写盘。每组 41 题×3 次，逐题轮换执行顺序；P50/P95 为所有 123 次执行的线性插值分位数。重复不增加独立题数，本机串行计时不代表并发服务能力。
 
@@ -85,8 +85,8 @@ service.reranker = BudgetAwareReranker(existing_bge, GatePolicy("overlap", 2))
 
 ## 后续独立审核包
 
-[审核入口](../evaluation/budget_reranking/independent-review-20261106-final/REVIEW.md) · [12 道候选](../evaluation/budget_reranking/independent-review-20261106-final/questions.candidate.jsonl) · [助手检查](../evaluation/budget_reranking/independent-review-20261106-final/assistant-checks.jsonl) · [空白人工记录](../evaluation/budget_reranking/independent-review-20261106-final/human-review.pending.jsonl)。
+[审核入口](../evaluation/budget_reranking/independent-review-20261106-final/REVIEW.md) · [12 道候选](../evaluation/budget_reranking/independent-review-20261106-final/questions.candidate.jsonl) · [自动预检](../evaluation/budget_reranking/independent-review-20261106-final/assistant-checks.jsonl) · [空白人工记录](../evaluation/budget_reranking/independent-review-20261106-final/human-review.pending.jsonl)。
 
-这些是规则冻结后准备的 6 个新文档主题、0.117.1/0.118.0 版本候选，全部 `unreviewed`；助手逐字检查为 `assistant_checked`，真实人工确认 **0/12**。原文快照、许可证、范围坐标、文件哈希和生成器源码一同保存。候选没有检索运行或答案评分，不能计入本轮证据覆盖。
+这些是规则冻结后准备的 6 个新文档主题、0.117.1/0.118.0 版本候选，全部 `unreviewed`；脚本与模型预检为 `assistant_checked`，真实人工确认 **0/12**。原文快照、许可证、范围坐标、文件哈希和生成器源码一同保存。候选没有检索运行或答案评分，不能计入本轮证据覆盖。
 
 实际人员还需确认问题与范围、参考答案和证据是否充分，以及与已有开发题的语义重复。之后保持规则固定，注册一次性独立验证，再执行；如果用它继续调参，就应把它转为开发材料。原有 8 道保留测试保持独立。

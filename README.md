@@ -123,7 +123,7 @@ flowchart LR
 | 全部重排 | 12/12 | 12/12 | 7.39 s | 7.89 s |
 | 按需重排 | 12/12 | 4/12 | 49.0 ms | 7.78 s |
 
-这批题规模很小，而且都由助手编写、属于同一领域，结果只说明规则在这 12 题上没有损失覆盖，不能当作广泛的泛化结论。报告：[REPORT.md](evaluation/reports/new-topics-20261109/analysis-complete/REPORT.md) · [逐题解释](evaluation/reports/new-topics-20261109/INTERPRETATION.md)。
+这批题规模很小，由 LLM 辅助起草并经人工确认，且属于同一领域，结果只说明规则在这 12 题上没有损失覆盖，不能当作广泛的泛化结论。报告：[REPORT.md](evaluation/reports/new-topics-20261109/analysis-complete/REPORT.md) · [逐题解释](evaluation/reports/new-topics-20261109/INTERPRETATION.md)。
 
 ### 4. 端到端答案质量（真实模型 + LLM-as-Judge）
 
@@ -137,7 +137,7 @@ flowchart LR
 | 证据不足而拒答 | 4/41 |
 | 边界题（追问澄清 / 超范围拒答）行为正确 | 6/6 |
 
-Judge 的可靠性单独做了校准：和 11 份人工评分相比，正确性和忠实度判断一致 11/11；另有 12 份助手复核和 3 个人工构造的矛盾负例，分开统计。生成和评审用的是同一个模型，存在自评偏差的风险，人工样本也偏少。报告：[answer-judge-20261102.md](evaluation/reports/answer-judge-20261102.md)。
+Judge 的可靠性单独做了校准：和 11 份人工评分相比，正确性和忠实度判断一致 11/11；另有 12 份 LLM 辅助复核和 3 个人工构造的矛盾负例，分开统计。生成和评审用的是同一个模型，存在自评偏差的风险，人工样本也偏少。报告：[answer-judge-20261102.md](evaluation/reports/answer-judge-20261102.md)。
 
 ### 结果口径汇总
 
@@ -329,7 +329,7 @@ knowledge-rag-lab/
 | v0.6 – v0.8 | 2026-09-12 | 零密钥交付、离线检索诊断工作台、上下文合并与预算配对 |
 | v0.1 – v0.5 | 2026-07 – 09 | 原型、评测体系、引用元数据、核验对照 |
 
-每个版本的详细记录、验证快照和已知问题见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)。
+各阶段设计说明、实验协议与复现手册见 [docs/README.md](docs/README.md)。
 
 ## 文档
 

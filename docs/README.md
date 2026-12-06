@@ -10,7 +10,7 @@
 2. [预算感知按需重排](BUDGET_RERANKING_20261106.md)：当前主实验，先看门控条件与三组对照。
 3. [v0.12 SSE、追问与 Cross-Encoder](STREAMING_RERANKING_V012.md)：流式交互与重排接入方式。
 4. [v0.11 本地语义 Embedding](EMBEDDING_V011.md)：E5 接入与四种检索策略对照。
-5. [v0.10 效果评测](EVALUATION_V010.md) 与 [人工审核交接](HUMAN_REVIEW_HANDOFF.md)：评分口径与审核流程。
+5. [v0.10 效果评测](EVALUATION_V010.md)：评分口径与审核流程。
 
 ## 全部文档
 
@@ -24,7 +24,6 @@
 | [VERIFICATION_EXPERIMENT.md](VERIFICATION_EXPERIMENT.md) | v0.5 真实模型评测与核验对照 | 了解核验机制来源 |
 | [EVALUATION_V010.md](EVALUATION_V010.md) | v0.10 人工复核与效果评测 | 核对问题集与评分协议 |
 | [GENERATION_COMPARISON.md](GENERATION_COMPARISON.md) | 生成与支持核验对照 | 理解生成侧实验 |
-| [HUMAN_REVIEW_HANDOFF.md](HUMAN_REVIEW_HANDOFF.md) | 人工审核的两步流程与状态 | 接手审核工作时 |
 | [EMBEDDING_V011.md](EMBEDDING_V011.md) | 本地 E5 语义检索与固定对照 | 理解向量检索配置 |
 | [STREAMING_RERANKING_V012.md](STREAMING_RERANKING_V012.md) | SSE、草稿／终稿、追问与 BGE 重排 | 理解交互与重排实现 |
 | [CORPUS_LARGE_V013.md](CORPUS_LARGE_V013.md) | 102 份文档、2,212 分块的扩容对照 | 核对语料规模与版本分布 |
@@ -32,7 +31,7 @@
 | [Flickr8k 图文检索](multimodal/README.md) | CLIP 双向召回、BLIP 重排、冻结阈值和同预算随机对照 | 运行图文 CLI 或复核独立测试集结果 |
 | [MCP.md](MCP.md) | 标准 MCP Server 的工具、资源与接入方式 | 接入 Claude Desktop／Cursor |
 | [CONTAINER_VALIDATION.md](CONTAINER_VALIDATION.md) | 本地 Docker 交付实测 | 核对容器运行链路 |
-| [SHOWCASE.md](SHOWCASE.md) | 三分钟演示脚本与面试讲法 | 面试前演练 |
+| [SHOWCASE.md](SHOWCASE.md) | 三分钟演示流程与设计取舍 | 本地快速演示 |
 
 ## 命名与边界
 

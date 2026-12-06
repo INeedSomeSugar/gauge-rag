@@ -9,7 +9,7 @@
 
 ``--answers`` 会额外调用生成链路；不加时完全离线，不产生模型费用。
 本脚本的默认数据是 ``sample_data`` 冒烟集，报告里的 ``warnings`` 会明确标注
-“样本过小，数字不能写进简历”，避免小样本指标被误用。
+“样本过小，数字不能作为正式结论”，避免小样本指标被误用。
 """
 
 from __future__ import annotations
@@ -120,7 +120,7 @@ def _build_warnings(
     if chunk_count < 20:
         warnings.append("分块少于 20 个，检索候选空间过小，指标可能虚高。")
     if case_count < 50:
-        warnings.append("评测问题少于 50 个，当前数字不应写入简历。")
+        warnings.append("评测问题少于 50 个，当前数字不应作为正式评测结论。")
 
     signatures = []
     for strategy_results in results.values():
@@ -169,7 +169,7 @@ def build_report(
         results=results,
     )
     if any(case.review_status != "human_verified" for case in cases):
-        warnings.append("包含未经人工核验的问题：结果仅为开发诊断，不可作为正式效果或简历数字。")
+        warnings.append("包含未经人工核验的问题：结果仅为开发诊断，不可作为正式评测结论。")
     if any(not case.evidence for case in cases if case.should_answer):
         warnings.append("部分可回答问题未标注证据范围；文档级命中不代表找到答案。")
     return {
