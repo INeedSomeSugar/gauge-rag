@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "knowledge-rag-lab"
 version = "0.12.0"
-description = "版本感知的开发者技术支持、证据核验与检索评测"
+description = "Budget-aware reranking for verifiable RAG and bidirectional image-text retrieval."
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.116,<1",
@@ -15,6 +15,9 @@ dependencies = [
   "pypdf>=5,<7",
   "openai>=1.99,<3",
 ]
+
+[project.urls]
+Repository = "https://github.com/INeedSomeSugar/gauge-rag"
 
 [project.optional-dependencies]
 plots = ["reportlab==4.4.9"]

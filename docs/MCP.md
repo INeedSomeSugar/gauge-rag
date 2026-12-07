@@ -1,6 +1,6 @@
 # MCP（Model Context Protocol）服务端说明
 
-本文说明如何将 Knowledge RAG Lab 作为标准 MCP（Model Context Protocol）服务端暴露给 Claude Desktop、Cursor、Cline 等支持 MCP 的客户端调用。
+本文说明如何将 GaugeRAG 作为标准 MCP（Model Context Protocol）服务端暴露给 Claude Desktop、Cursor、Cline 等支持 MCP 的客户端调用。
 
 实现文件位于 `app/mcp_server.py`，基于官方 Python SDK（`mcp` 包 `FastMCP` 接口，本机实测版本 `1.30.0`），直接复用 `app/factory.py` 的 `create_service` 与 `app/service.py` 的 `RAGService`，不复制任何分块、版本预过滤、BM25/Dense/RRF 检索或引用核验逻辑。
 
@@ -233,16 +233,16 @@ MCP 依赖已作为可选依赖组 `mcp` 写入 `pyproject.toml`：
 {
   "mcpServers": {
     "knowledge-rag-lab": {
-      "command": "D:\\User\\AI\\knowledge-rag-lab\\.venv\\Scripts\\python.exe",
+      "command": "D:\\AI\\gauge-rag\\.venv\\Scripts\\python.exe",
       "args": [
         "-m",
         "app.mcp_server",
         "--demo",
         "--bootstrap",
         "--documents",
-        "D:\\User\\AI\\knowledge-rag-lab\\evaluation\\support_corpus",
+        "D:\\AI\\gauge-rag\\evaluation\\support_corpus",
         "--data-dir",
-        "D:\\User\\AI\\knowledge-rag-lab\\data\\demo-index"
+        "D:\\AI\\gauge-rag\\data\\demo-index"
       ]
     }
   }
@@ -259,12 +259,12 @@ MCP 依赖已作为可选依赖组 `mcp` 写入 `pyproject.toml`：
 {
   "mcpServers": {
     "knowledge-rag-lab-semantic": {
-      "command": "D:\\User\\AI\\knowledge-rag-lab\\.venv\\Scripts\\python.exe",
+      "command": "D:\\AI\\gauge-rag\\.venv\\Scripts\\python.exe",
       "args": [
         "-m",
         "app.mcp_server",
         "--data-dir",
-        "D:\\User\\AI\\knowledge-rag-lab\\data\\semantic-index"
+        "D:\\AI\\gauge-rag\\data\\semantic-index"
       ],
       "env": {
         "EMBEDDING_PROVIDER": "local_e5",

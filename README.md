@@ -1,4 +1,4 @@
-# Knowledge RAG Lab
+# GaugeRAG
 
 **面向多版本技术文档的可核验 RAG，按查询分配文本与图文检索的重排预算。**
 
@@ -104,6 +104,8 @@ python -m venv .venv
 打开 [本地演示](http://127.0.0.1:8000)。试问“如何配置 CORS？”，再选 `0.115.0` 查看原文和出处。`--demo` 用 HashingEmbedding 构建向量索引，查询走 BM25，回答直接摘录证据。Linux / macOS 可将虚拟环境的解释器路径换成 `.venv/bin/python`。
 
 也可从仓库根目录运行 `docker compose up --build` 启动演示。服务启动后可在 `/docs` 查看 API，环境变量见 [配置模板](.env.example)。
+
+在 PowerShell 设置 `$env:COMPOSE_PROJECT_NAME = 'knowledge-rag-lab'` 后运行 Compose，可沿用原有项目名和数据卷。
 
 ## 项目结构
 

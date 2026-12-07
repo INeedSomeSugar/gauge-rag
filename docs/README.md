@@ -1,4 +1,4 @@
-# Knowledge RAG Lab 文档索引
+# GaugeRAG 文档索引
 
 本目录存放设计说明、实验协议与操作手册。文字检索结果收录在 [evaluation/reports](../evaluation/reports/)，图文检索结果收录在 [Flickr8k 双向检索评测报告](../evaluation/multimodal/runs/flickr8k-20261119/RESULTS.md)。
 
